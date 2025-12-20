@@ -1,220 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Bubu's Birthday 💖</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Bubu's Birthday 💖</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    color: #333;
+    overflow: hidden;
+  }
 
-    body {
-      margin: 0;
-      font-family: 'Poppins', 'Segoe UI', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
-      color: #333;
-    }
+  .container {
+    background: #ffffffcc;
+    backdrop-filter: blur(10px);
+    padding: 32px 24px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 2;
+  }
 
-    .container {
-      background: #ffffffcc;
-      backdrop-filter: blur(10px);
-      padding: 32px 24px;
-      border-radius: 20px;
-      width: 90%;
-      max-width: 420px;
-      text-align: center;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-    }
+  h1 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+  }
 
-    h1 {
-      font-size: 1.8rem;
-      margin-bottom: 8px;
-    }
+  .countdown-label {
+    font-weight: 600;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+  }
 
-    .subtext {
-      font-size: 1rem;
-      margin-bottom: 24px;
-      color: #555;
-    }
+  .timer {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
 
-    .countdown-label {
-      font-weight: 600;
-      margin-bottom: 12px;
-      font-size: 1.1rem;
-    }
+  .time-box {
+    background: #ffeff3;
+    padding: 12px 8px;
+    border-radius: 12px;
+    width: 22%;
+  }
 
-    .timer {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 24px;
-    }
+  .time-box span {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #e91e63;
+  }
 
-    .time-box {
-      background: #ffeff3;
-      padding: 12px 8px;
-      border-radius: 12px;
-      width: 22%;
-    }
+  button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(135deg, #ff4081, #ff6f91);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
 
-    .time-box span {
-      display: block;
-      font-size: 1.4rem;
-      font-weight: bold;
-      color: #e91e63;
-    }
+  .message {
+    margin-top: 18px;
+    font-size: 0.95rem;
+    display: none;
+    color: #444;
+  }
 
-    .time-box small {
-      font-size: 0.75rem;
-      color: #777;
-    }
+  /* 🎊 Confetti */
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall linear forwards;
+    z-index: 1;
+  }
 
-    button {
-      width: 100%;
-      padding: 14px;
-      border-radius: 30px;
-      border: none;
-      background: linear-gradient(135deg, #ff4081, #ff6f91);
-      color: white;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0;
     }
-
-    button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-    }
-
-    .message {
-      margin-top: 20px;
-      font-size: 0.95rem;
-      color: #444;
-      display: none;
-    }
-
-    /* Confetti */
-    .confetti {
-      position: fixed;
-      width: 10px;
-      height: 10px;
-      top: -10px;
-      animation: fall linear forwards;
-      z-index: 9999;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translateY(110vh) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    @media (max-width: 360px) {
-      h1 {
-        font-size: 1.5rem;
-      }
-      .time-box span {
-        font-size: 1.2rem;
-      }
-    }
-  </style>
+  }
+</style>
 </head>
+
 <body>
 
-  <div class="container">
-    <h1>🎂 My Bubu's Birthday 🎂</h1>
-    <p class="subtext">Something special is on the way 💖</p>
+<div class="container">
+  <h1>🎂 My Bubu's Birthday 🎂</h1>
 
-    <div class="countdown-label">Countdown Begins</div>
+  <div class="countdown-label">Countdown Begins</div>
 
-    <div class="timer">
-      <div class="time-box">
-        <span id="days">0</span>
-        <small>Days</small>
-      </div>
-      <div class="time-box">
-        <span id="hours">0</span>
-        <small>Hours</small>
-      </div>
-      <div class="time-box">
-        <span id="minutes">0</span>
-        <small>Minutes</small>
-      </div>
-      <div class="time-box">
-        <span id="seconds">0</span>
-        <small>Seconds</small>
-      </div>
-    </div>
-
-    <button onclick="celebrateClick()">Let's Celebrate 🎉</button>
-
-    <div class="message" id="message">
-      💝 Wait till <strong>24th December</strong> for a surprise 💝
-    </div>
+  <div class="timer">
+    <div class="time-box"><span id="days">0</span><small>Days</small></div>
+    <div class="time-box"><span id="hours">0</span><small>Hours</small></div>
+    <div class="time-box"><span id="minutes">0</span><small>Minutes</small></div>
+    <div class="time-box"><span id="seconds">0</span><small>Seconds</small></div>
   </div>
 
-  <script>
-    // Birthday: 24th December 2025 (12:00 AM)
-    const birthdayDate = new Date('2025-12-24T00:00:00');
+  <button id="celebrateBtn" onclick="handleCelebrate()">
+    Let's Celebrate 🎉
+  </button>
 
-    const daysEl = document.getElementById('days');
-    const hoursEl = document.getElementById('hours');
-    const minutesEl = document.getElementById('minutes');
-    const secondsEl = document.getElementById('seconds');
+  <div class="message" id="message">
+    💝 Wait till <strong>24th December</strong> for a surprise 💝
+  </div>
+</div>
 
-    function updateCountdown() {
-      const now = new Date();
-      const diff = birthdayDate - now;
+<script>
+  /* 🎯 TARGET DATE: 24 Dec 2025 00:00:00 (local time) */
+  const birthdayDate = new Date(2025, 11, 24, 0, 0, 0);
 
-      if (diff <= 0) {
-        daysEl.innerText = 0;
-        hoursEl.innerText = 0;
-        minutesEl.innerText = 0;
-        secondsEl.innerText = 0;
-        return;
-      }
+  const daysEl = document.getElementById('days');
+  const hoursEl = document.getElementById('hours');
+  const minutesEl = document.getElementById('minutes');
+  const secondsEl = document.getElementById('seconds');
+  const messageEl = document.getElementById('message');
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
+  function updateCountdown() {
+    const now = Date.now();
+    const diff = birthdayDate.getTime() - now;
 
-      daysEl.innerText = days;
-      hoursEl.innerText = hours;
-      minutesEl.innerText = minutes;
-      secondsEl.innerText = seconds;
+    if (diff <= 0) {
+      daysEl.textContent = 0;
+      hoursEl.textContent = 0;
+      minutesEl.textContent = 0;
+      secondsEl.textContent = 0;
+      return;
     }
 
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
+    daysEl.textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+    hoursEl.textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    minutesEl.textContent = Math.floor((diff / (1000 * 60)) % 60);
+    secondsEl.textContent = Math.floor((diff / 1000) % 60);
+  }
 
-    function celebrateClick() {
-      const message = document.getElementById('message');
-      message.style.display = 'block';
-      launchConfetti();
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  /* 🎊 Confetti launcher */
+  function launchConfetti() {
+    for (let i = 0; i < 120; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.backgroundColor =
+        `hsl(${Math.random() * 360}, 100%, 60%)`;
+      confetti.style.animationDuration =
+        Math.random() * 2 + 2 + 's';
+      document.body.appendChild(confetti);
+
+      setTimeout(() => confetti.remove(), 4000);
     }
+  }
 
-    function launchConfetti() {
-      for (let i = 0; i < 120; i++) {
-        const confetti = document.createElement('div');
-        confetti.className = 'confetti';
-        confetti.style.left = Math.random() * 100 + 'vw';
-        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 60%)`;
-        confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
-        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
-        document.body.appendChild(confetti);
+  /* 🎉 BUTTON LOGIC */
+  function handleCelebrate() {
+    const now = Date.now();
+     launchConfetti();
 
-        setTimeout(() => confetti.remove(), 4000);
-      }
+    if (now >= birthdayDate.getTime()) {
+      // 🎉 Birthday unlocked
+
+      // Small celebratory delay
+      setTimeout(() => {
+        window.location.href = 'special.html';
+      }, 1500);
+    } else {
+      // ⛔ Too early
+      messageEl.style.display = 'block';
     }
-  </script>
+  }
+</script>
 
 </body>
 </html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Bubu 🎂</title>
+
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+background: radial-gradient(circle at top, #2b1055, #7597de);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+  }
+
+  /* 🎉 Main content */
+  .content {
+    position: relative;
+    z-index: 2;
+    max-width: 420px;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 2.3rem;
+    white-space: nowrap;
+    margin-bottom: 10px;
+    animation: pulse 1.5s infinite alternate;
+  }
+
+  @keyframes pulse {
+    to { transform: scale(1.05); }
+  }
+
+  p {
+    font-size: 1.1rem;
+    margin-bottom: 50px;
+  }
+
+  /* 🎂 Cake */
+  .cake {
+    width: 220px;
+    height: 150px;
+    background: #ffcc80;
+    border-radius: 12px;
+    margin: 20px auto 0;
+    position: relative;
+    animation: rise 2.5s ease-out forwards;
+    cursor: pointer;
+  }
+
+  .cake::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    background: #fff;
+    border-radius: 12px 12px 0 0;
+  }
+
+  @keyframes rise {
+    from { transform: translateY(400px); }
+    to   { transform: translateY(0); }
+  }
+
+  /* 🕯️ Candles */
+  .candles {
+    position: absolute;
+    top: -55px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .candle {
+    width: 10px;
+    height: 40px;
+    background: repeating-linear-gradient(
+      45deg,
+      #ff4081,
+      #ff4081 5px,
+      #fff 5px,
+      #fff 10px
+    );
+    border-radius: 5px;
+    position: relative;
+  }
+
+  .flame {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 14px;
+    background: radial-gradient(circle, #ffd54f, #ff9800, #f44336);
+    border-radius: 50%;
+    animation: flicker 0.3s infinite alternate;
+  }
+
+  @keyframes flicker {
+    from { transform: translateX(-50%) scale(1); opacity: 1; }
+    to   { transform: translateX(-50%) scale(1.2); opacity: 0.8; }
+  }
+
+  /* 🔥 Flame off */
+  .blown-out .flame {
+    display: none;
+  }
+
+  /* 🎆 Fireworks (hidden initially) */
+  .fireworks {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 35vh;
+    pointer-events: none;
+    z-index: 1;
+    display: none;
+  }
+
+  .spark {
+    position: absolute;
+    font-size: 22px;
+    animation: explode 2.5s infinite;
+  }
+
+  @keyframes explode {
+    0%   { transform: scale(0); opacity: 0; }
+    30%  { transform: scale(1.5); opacity: 1; }
+    100% { transform: scale(3); opacity: 0; }
+  }
+
+  .spark:nth-child(1) { left: 20%; top: 30%; animation-delay: 0s; }
+  .spark:nth-child(2) { left: 50%; top: 20%; animation-delay: 0.8s; }
+  .spark:nth-child(3) { left: 80%; top: 35%; animation-delay: 1.6s; }
+
+  /* 🎈 Balloons */
+  .balloons {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .balloon {
+    position: absolute;
+    bottom: -120px;
+    font-size: 40px;
+    animation: floatUp 18s linear infinite;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-120vh); }
+  }
+
+  .balloon:nth-child(1) { left: 10%; animation-duration: 16s; }
+  .balloon:nth-child(2) { left: 30%; animation-duration: 20s; }
+  .balloon:nth-child(3) { left: 50%; animation-duration: 18s; }
+  .balloon:nth-child(4) { left: 70%; animation-duration: 22s; }
+  .balloon:nth-child(5) { left: 90%; animation-duration: 19s; }
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 Background Music -->
+<audio id="bgMusic" loop>
+  <source src="music/birthday.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🎆 Fireworks (hidden until candle blow) -->
+<div class="fireworks" id="fireworks">
+  <div class="spark">🎆</div>
+  <div class="spark">🎇</div>
+  <div class="spark">🎆</div>
+</div>
+
+<!-- 🎈 Balloons -->
+<div class="balloons">
+  <div class="balloon">🎈</div>
+  <div class="balloon">🎈</div>
+  <div class="balloon">🎈</div>
+  <div class="balloon">🎈</div>
+  <div class="balloon">🎈</div>
+</div>
+
+<!-- 🎉 Content -->
+<div class="content">
+  <h1>Happy Birthday Bubu 🎉</h1>
+  <p>You are my sunshine, my smile, my everything 💖</p>
+
+  <div class="cake" id="cake">
+    <div class="candles">
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const cake = document.getElementById('cake');
+  const fireworks = document.getElementById('fireworks');
+  const music = document.getElementById('bgMusic');
+
+  let blown = false;
+
+  cake.addEventListener('click', () => {
+    if (blown) return;
+
+    blown = true;
+    cake.classList.add('blown-out');
+	
+	music.play().catch(() => {});
+
+    // 🎆 Trigger fireworks
+    fireworks.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>

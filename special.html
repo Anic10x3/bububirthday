@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why You Are Special 💖</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+    }
+
+    /* 🌸 Floating hearts background */
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -50px;
+      color: rgba(255, 64, 129, 0.35);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    /* Heart variations */
+    .heart-float:nth-child(1)  { left: 10%;  font-size: 16px; animation-duration: 12s; }
+    .heart-float:nth-child(2)  { left: 25%;  font-size: 22px; animation-duration: 15s; }
+    .heart-float:nth-child(3)  { left: 40%;  font-size: 18px; animation-duration: 13s; }
+    .heart-float:nth-child(4)  { left: 55%;  font-size: 26px; animation-duration: 18s; }
+    .heart-float:nth-child(5)  { left: 70%;  font-size: 20px; animation-duration: 14s; }
+    .heart-float:nth-child(6)  { left: 85%;  font-size: 24px; animation-duration: 16s; }
+
+    /* 🌸 Main container */
+    .container {
+      position: relative;
+      z-index: 1;
+      background: #ffffffcc;
+      backdrop-filter: blur(10px);
+      padding: 32px 24px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    /* 💗 Heart fill animation */
+    .heart {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      animation: fillHeart 3s ease forwards;
+      filter: grayscale(100%);
+    }
+
+    @keyframes fillHeart {
+      0% { transform: scale(1); filter: grayscale(100%); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); filter: grayscale(0%); }
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      margin-bottom: 20px;
+    }
+
+    /* ✨ Text appearance over ~5 seconds */
+    .line {
+      opacity: 0;
+      font-size: 1.05rem;
+      margin: 14px 0;
+      animation: fadeUp 1.5s ease forwards;
+    }
+
+    .line:nth-child(4) { animation-delay: 1s; }
+    .line:nth-child(5) { animation-delay: 3s; }
+    .line:nth-child(6) { animation-delay: 5s; }
+	.line:nth-child(7) { animation-delay: 7s; }
+	.line:nth-child(8) { animation-delay: 9s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    button {
+      margin-top: 30px;
+      width: 100%;
+      padding: 14px;
+      border-radius: 30px;
+      border: none;
+      background: linear-gradient(135deg, #ff4081, #ff6f91);
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0;
+      animation: showButton 1s ease forwards;
+      animation-delay: 10s;
+    }
+
+    @keyframes showButton {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🌸 Floating hearts -->
+  <div class="hearts">
+    <div class="heart-float">💖</div>
+    <div class="heart-float">💗</div>
+    <div class="heart-float">💓</div>
+    <div class="heart-float">💞</div>
+    <div class="heart-float">💕</div>
+    <div class="heart-float">💘</div>
+	
+	
+  </div>
+
+  <!-- 💖 Main card -->
+  <div class="container">
+    <div class="heart">💖</div>
+
+    <h1>Hey My Bubu</h1>
+
+    <div class="line">You make my bad days better 🌸</div>
+    <div class="line">You are my comfort place 🤍</div>
+    <div class="line">Life feels beautiful with you ✨</div>
+	<div class="line">Your calls & messages make my day better👌</div>
+	<div class="line">I love everybit of you 💖</div>
+
+    <button onclick="location.href='memories.html'">
+      Continue →
+    </button>
+  </div>
+
+</body>
+</html>
